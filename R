@@ -1,0 +1,27 @@
+#include <stdio.h>
+
+int main() {
+    char text[100];
+    int key, i;
+
+    printf("Enter text: ");
+    fgets(text, sizeof(text), stdin);
+
+    printf("Enter key (shift): ");
+    scanf("%d", &key);
+
+    for (i = 0; text[i] != ''; i++) {
+        char ch = text[i];
+
+        if (ch >= 'a' && ch <= 'z') {
+            ch = (ch - 'a' + key) % 26 + 'a';
+        } else if (ch >= 'A' && ch <= 'Z') {
+            ch = (ch - 'A' + key) % 26 + 'A';
+        }
+
+        text[i] = ch;
+    }
+
+    printf("Cipher text: %s", text);
+    return 0;
+}
